@@ -1,0 +1,29 @@
+# Solo se versiona la web (app/) y los datos que usa. Todo lo demás queda fuera.
+/*
+!/.gitignore
+!/vercel.json
+!/README.md
+!/app/
+!/data/
+
+# Datos: solo los tres JSON que lee el visor (no el Excel ni el KML)
+/data/*
+!/data/sectores.json
+!/data/sectores.geojson
+!/data/clips.json
+
+# App: sin dependencias, compilados, caché, claves ni notas internas
+/app/node_modules/
+/app/dist/
+/app/.vite-cache/
+/app/.env
+/app/INFORME.md
+
+# Por si acaso
+videos/
+*.mp4
+*.insv
+*.mov
+.env
+node_modules/
+dist/

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19364a">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="data:,">
+  <title>Visor FEN 2026-27 · Red Vial N.° 4</title>
+</head>
+<body data-panel="mapa">
+  <a class="skip" href="#buscar">Ir al buscador de sectores</a>
+  <header class="masthead">
+    <div class="brand"><span class="marca" aria-hidden="true"></span>AUNOR</div>
+    <span class="mast-divider"></span><span class="mast-title">Red Vial N.° 4</span>
+    <div class="top-actions">
+      <button id="video-open" class="video-button" aria-label="Video 360°"><span aria-hidden="true">▷</span><b class="txt"> Video</b> 360°</button>
+      <button id="recorrido" aria-pressed="false">Recorrido</button>
+      <button id="tema" aria-label="Activar tema oscuro" title="Activar tema oscuro"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+  <section class="heading">
+    <div><p class="kicker">FEN COSTERO &nbsp; / &nbsp; 2026–27</p><h1>Sectores vulnerables</h1>
+    <p class="subtitle">Pativilca <span aria-hidden="true">⟶</span> Puerto Salaverry</p></div>
+    <dl class="totales">
+      <div><dt>Concesión</dt><dd>356 <small>km</small></dd></div>
+      <div><dt>Sectores</dt><dd id="total"></dd></div>
+      <div><dt>Longitud inventariada</dt><dd id="longitud-total"></dd></div>
+    </dl>
+  </section>
+  <main class="workspace">
+    <aside class="list-panel panel" id="sectores" aria-label="Índice de sectores">
+      <div class="panel-top"><h2>Índice de sectores</h2><span id="list-count" class="counter"></span></div>
+      <div class="tools">
+        <label class="search"><span aria-hidden="true" class="lupa"></span>
+          <input id="buscar" type="search" aria-label="Buscar por nombre, número o progresiva" placeholder="Nombre, n.° o progresiva"></label>
+        <details id="filtros"><summary>Filtrar por evento</summary><fieldset id="checks"><legend class="sr">Tipos de evento</legend></fieldset></details>
+        <button id="limpiar" class="text-button" hidden>Quitar búsqueda y filtros</button>
+      </div>
+      <div id="resultados" role="status" class="sr"></div>
+      <div class="sector-list" id="lista" aria-label="Sectores encontrados"></div>
+    </aside>
+    <section class="map-panel panel" id="mapa" aria-label="Carta de la red vial">
+      <div class="panel-top map-top"><h2>Carta vial</h2>
+        <label><span class="sr">Fondo de la carta</span><select id="base">
+          <option>Carta</option><option>Satélite</option><option>Plano OSM</option><option>Sin fondo</option>
+        </select></label>
+        <button id="encuadrar" title="Ver toda la red">Toda la red</button>
+      </div>
+      <div class="map-stage">
+        <div id="leaf" aria-label="Mapa interactivo de la Red Vial N.° 4"></div>
+        <div class="north" aria-hidden="true">N<span>↑</span></div>
+        <div class="map-fold" id="map-fold" hidden></div>
+        <div class="credit">Esri y proveedores · © OpenStreetMap</div>
+      </div>
+      <p id="base-status" role="status" hidden></p>
+      <div class="map-key"><span><i class="circle"></i> Inicio</span><span><i class="square"></i> Fin de ficha</span><span><i class="stroke"></i> Trazo KML</span></div>
+      <section class="route-index"><h3>Índice de progresivas</h3><div id="reglas"></div></section>
+    </section>
+    <section class="detail-panel panel" id="ficha" aria-label="Ficha de campo">
+      <div class="panel-top"><h2 id="detail-label">Resumen de la red</h2><span class="folio" id="folio">RV / 04</span></div>
+      <div class="detail-scroll" id="detail"></div>
+      <div class="tour-controls" id="tour-controls" hidden>
+        <button id="prev">Anterior</button><button id="play-tour">Pausar</button><button id="next">Siguiente</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>AUNOR <b>·</b> Fuente de sectores: inventario oficial</span><span>Registro audiovisual <b>/</b> Rhino Audiovisuales</span></footer>
+  <nav class="mobile-nav" aria-label="Vistas del visor">
+    <button data-tab="mapa" aria-controls="mapa">Mapa</button><button data-tab="sectores" aria-controls="sectores">Sectores</button><button data-tab="ficha" aria-controls="ficha">Ficha</button>
+  </nav>
+  <dialog id="cine" aria-labelledby="cine-title">
+    <header><div><p class="kicker" id="cine-kicker">RHINO AUDIOVISUALES</p><h2 id="cine-title">Video 360° de la red</h2></div><button id="cerrar-cine" autofocus>Cerrar</button></header>
+    <div class="pantalla"><div id="player-host"></div>
+      <div class="mano-360" id="mano-360" tabindex="0" role="application" aria-label="Vista 360°: arrastra para mirar alrededor, rueda para acercar, flechas para girar. Clic para pausar o reanudar."><span class="pista-360">Arrastra para mirar en 360°</span></div>
+      <div class="pad-360" id="pad-360" role="group" aria-label="Girar la vista 360°">
+        <button data-giro="0,8" aria-label="Mirar arriba"><svg viewBox="0 0 10 10"><path d="M2 6.5 5 3.5 8 6.5"/></svg></button>
+        <button data-giro="-12,0" aria-label="Mirar a la izquierda"><svg viewBox="0 0 10 10"><path d="M6.5 2 3.5 5 6.5 8"/></svg></button>
+        <button data-giro="12,0" aria-label="Mirar a la derecha"><svg viewBox="0 0 10 10"><path d="M3.5 2 6.5 5 3.5 8"/></svg></button>
+        <button data-giro="0,-8" aria-label="Mirar abajo"><svg viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5"/></svg></button>
+      </div>
+      <button class="agrandar-360" id="agrandar-360" type="button" aria-label="Pantalla completa" title="Pantalla completa (con 360°)"><svg class="abrir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="cerrar" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+      <button class="salir-completa" id="salir-completa" type="button">✕ Salir de pantalla completa</button><div class="video-state" id="video-state"><p id="video-status" role="status"></p><button id="retry-video" hidden>Reintentar conexión</button></div>
+      <div class="fin-sector" id="fin-sector" hidden><p>Fin del sector</p><div><button id="repetir-sector">↺ Repetir sector</button><button id="sig-sector">Siguiente sector ›</button></div></div></div>
+    <div class="regla-video" id="regla-video" hidden>
+      <div class="rv-cotas"><span id="rv-pi"></span><b id="rv-pos" aria-live="off"></b><span id="rv-pf"></span></div>
+      <div class="rv-eje" id="rv-eje" tabindex="0" role="slider" aria-label="Avance dentro del sector (progresiva aproximada). Flechas: ±10 s"><i class="rv-relleno"></i><i class="rv-cursor"></i></div>
+      <div class="rv-pie"><span id="rv-reloj">0:00:00</span><button class="completa-360" id="completa-360" type="button">⛶ Pantalla completa (con 360°)</button><label><input type="checkbox" id="auto-sector"> Seguir con el siguiente sector</label></div>
+    </div>
+    <div class="film-caption"><strong>Red Vial N.° 4</strong><span id="cine-pie">YouTube · Registro 360° · 08:28:30</span></div>
+    <p id="revision" class="revision"></p>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
